@@ -1,22 +1,753 @@
+
+
 <!doctype html>
+
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171717"><title>رسالة لك ♡</title>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#111111">
+
+<title>رسالة لك ♡</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f1eb;font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:18px}
-.wrap{width:min(100%,520px);text-align:center}.intro{font-size:20px;letter-spacing:.3px;margin:0 0 16px;color:#eee}.frame{position:relative;background:#222;border:1px solid #555;box-shadow:0 12px 40px #0009;border-radius:8px;overflow:hidden}.slide{display:none}.slide.active{display:block}.slide img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#161616}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.btn{border:1px solid #aaa;background:#eee;color:#171717;border-radius:30px;padding:12px 20px;font-size:15px;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.35}.count{font-size:14px;color:#ccc}.music{display:inline-block;margin:4px 0 16px;background:transparent;color:#f4eee7;border:1px solid #aaa}.hint{font-size:12px;color:#aaa;margin-top:8px}
-</style></head>
-<body><main class="wrap">
-<p class="intro">شيء صغير لك وحدك ♡</p>
-<div class="frame">
-<div class="slide active"><img src="message-1.jpg" alt="الرسالة الأولى"></div>
-<div class="slide"><img src="message-2.webp" alt="الرسالة الثانية"></div>
-<div class="slide"><img src="message-3.jpg" alt="الرسالة الثالثة"></div>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ background:#111;
+
+ color:#f5f1eb;
+
+ font-family:Georgia,'Times New Roman',serif;
+
+ min-height:100vh;
+
+ display:flex;
+
+ justify-content:center;
+
+ align-items:center;
+
+ padding:18px;
+
+ overflow-x:hidden;
+
+}
+
+.wrap{
+
+ width:min(100%,520px);
+
+ text-align:center;
+
+ position:relative;
+
+ z-index:2;
+
+}
+
+.intro{
+
+ font-size:20px;
+
+ margin:0 0 20px;
+
+ color:#eee;
+
+ letter-spacing:.4px;
+
+}
+
+/* الخلفية والقلوب */
+
+.heart{
+
+ position:fixed;
+
+ bottom:-40px;
+
+ color:#e8a9b5;
+
+ opacity:0;
+
+ pointer-events:none;
+
+ animation:floatUp linear infinite;
+
+ z-index:1;
+
+}
+
+@keyframes floatUp{
+
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+
+ 15%{opacity:.6}
+
+ 85%{opacity:.4}
+
+ 100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
+
+}
+
+/* شاشة الظرف */
+
+.welcome{
+
+ animation:appear 1.5s ease;
+
+}
+
+.envelope{
+
+ position:relative;
+
+ width:180px;
+
+ height:125px;
+
+ margin:55px auto 35px;
+
+ background:#d8b8b0;
+
+ border-radius:5px;
+
+ box-shadow:0 10px 40px #000;
+
+}
+
+.envelope:before{
+
+ content:"";
+
+ position:absolute;
+
+ top:0;
+
+ left:0;
+
+ border-left:90px solid transparent;
+
+ border-right:90px solid transparent;
+
+ border-top:75px solid #edcec4;
+
+ transform-origin:top;
+
+ transition:transform 1s;
+
+ z-index:3;
+
+}
+
+.envelope:after{
+
+ content:"♡";
+
+ position:absolute;
+
+ top:39px;
+
+ left:70px;
+
+ font-size:40px;
+
+ color:#9d626a;
+
+ z-index:4;
+
+}
+
+.envelope.open:before{
+
+ transform:rotateX(180deg);
+
+}
+
+.letter{
+
+ position:absolute;
+
+ background:#fff8f1;
+
+ width:140px;
+
+ height:95px;
+
+ left:20px;
+
+ top:10px;
+
+ transition:transform 1s;
+
+}
+
+.envelope.open .letter{
+
+ transform:translateY(-75px);
+
+}
+
+.open-btn{
+
+ border:1px solid #d6b4ae;
+
+ background:#eee2dc;
+
+ color:#282020;
+
+ padding:14px 30px;
+
+ border-radius:30px;
+
+ font-size:16px;
+
+ cursor:pointer;
+
+ transition:.3s;
+
+}
+
+.open-btn:active{transform:scale(.95)}
+
+.small-text{
+
+ color:#aaa;
+
+ font-size:13px;
+
+ margin-top:18px;
+
+}
+
+/* الرسائل */
+
+.gallery{
+
+ display:none;
+
+ opacity:0;
+
+ transition:opacity 1s;
+
+}
+
+.gallery.visible{
+
+ display:block;
+
+ animation:appear 1.3s forwards;
+
+}
+
+.frame{
+
+ position:relative;
+
+ background:#222;
+
+ border:1px solid #555;
+
+ box-shadow:0 12px 40px #0009;
+
+ border-radius:8px;
+
+ overflow:hidden;
+
+}
+
+.slide{
+
+ display:none;
+
+ opacity:0;
+
+}
+
+.slide.active{
+
+ display:block;
+
+ animation:fade 1.1s ease forwards;
+
+}
+
+.slide img{
+
+ display:block;
+
+ width:100%;
+
+ height:auto;
+
+ max-height:76vh;
+
+ object-fit:contain;
+
+ background:#161616;
+
+}
+
+@keyframes fade{
+
+ from{opacity:0;transform:translateY(12px)}
+
+ to{opacity:1;transform:translateY(0)}
+
+}
+
+@keyframes appear{
+
+ from{opacity:0;transform:translateY(15px)}
+
+ to{opacity:1;transform:translateY(0)}
+
+}
+
+/* الأزرار */
+
+.controls{
+
+ display:flex;
+
+ align-items:center;
+
+ justify-content:space-between;
+
+ gap:12px;
+
+ margin:18px 0;
+
+}
+
+.btn{
+
+ border:1px solid #aaa;
+
+ background:#eee;
+
+ color:#171717;
+
+ border-radius:30px;
+
+ padding:12px 20px;
+
+ font-size:15px;
+
+ cursor:pointer;
+
+ transition:.3s;
+
+}
+
+.btn:active{transform:scale(.95)}
+
+.btn:disabled{opacity:.3}
+
+.count{
+
+ font-size:14px;
+
+ color:#ccc;
+
+}
+
+.music{
+
+ background:transparent;
+
+ color:#f4eee7;
+
+ border:1px solid #aaa;
+
+ margin:4px 0 12px;
+
+}
+
+.hint{
+
+ font-size:12px;
+
+ color:#aaa;
+
+ margin-top:8px;
+
+}
+
+.final-text{
+
+ display:none;
+
+ color:#e8c9ce;
+
+ margin:25px 0;
+
+ font-size:20px;
+
+ animation:appear 2s ease;
+
+}
+
+.sparkle{
+
+ position:fixed;
+
+ pointer-events:none;
+
+ color:white;
+
+ animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+ from{opacity:.15;transform:scale(.7)}
+
+ to{opacity:.9;transform:scale(1.3)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="wrap">
+
+<!-- شاشة البداية -->
+
+<section class="welcome" id="welcome">
+
+<p class="intro">لديّ شيء صغير لك ♡</p>
+
+<div class="envelope" id="envelope">
+
+<div class="letter"></div>
+
 </div>
-<div class="controls"><button class="btn" id="prev" disabled>السابق</button><span class="count" id="count">١ / ٣</span><button class="btn" id="next">الرسالة التالية</button></div>
-<a class="btn music" href="https://youtu.be/hedls7Tavbg" target="_blank" rel="noopener">شغّل أغنيتنا ♡</a>
-<p class="hint">اضغط على «الرسالة التالية» لقراءة الرسائل بالترتيب</p>
-</main><script>
-const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');let i=0;const nums=['١','٢','٣'];function show(n){i=n;slides.forEach((s,j)=>s.classList.toggle('active',j===i));prev.disabled=i===0;next.disabled=i===2;next.textContent=i===2?'انتهت الرسائل ♡':'الرسالة التالية';count.textContent=nums[i]+' / ٣'}prev.addEventListener('click',()=>show(Math.max(0,i-1)));next.addEventListener('click',()=>show(Math.min(2,i+1)));
-</script></body></html>
+
+<p style="color:#ddd;font-size:17px">
+
+هناك رسائل تنتظرك...
+
+</p>
+
+<button class="open-btn" id="open">
+
+افتح رسالتك ♡
+
+</button>
+
+<p class="small-text">صُنعت لك بكل حب 🤍</p>
+
+</section>
+
+<!-- الرسائل -->
+
+<section class="gallery" id="gallery">
+
+<p class="intro">شيء صغير لك وحدك ♡</p>
+
+<div class="frame">
+
+<div class="slide active">
+
+<img src="message-1.jpg" alt="الرسالة الأولى">
+
+</div>
+
+<div class="slide">
+
+<img src="message-2.webp" alt="الرسالة الثانية">
+
+</div>
+
+<div class="slide">
+
+<img src="message-3.jpg" alt="الرسالة الثالثة">
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="btn" id="prev" disabled>
+
+السابق
+
+</button>
+
+<span class="count" id="count">١ / ٣</span>
+
+<button class="btn" id="next">
+
+الرسالة التالية
+
+</button>
+
+</div>
+
+<button class="btn music" id="musicBtn">
+
+♫ إيقاف الموسيقى
+
+</button>
+
+<p class="hint" id="hint">
+
+اضغط على «الرسالة التالية» لقراءة الرسائل بالترتيب
+
+</p>
+
+<p class="final-text" id="finalText">
+
+وهنا تنتهي رسائلي... ولا ينتهي الودّ ♡
+
+</p>
+
+</section>
+
+</main>
+
+<!-- الموسيقى -->
+
+<div id="musicPlayer"
+
+style="position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none">
+
+</div>
+
+<script>
+
+const welcome=document.getElementById('welcome');
+
+const gallery=document.getElementById('gallery');
+
+const envelope=document.getElementById('envelope');
+
+const openBtn=document.getElementById('open');
+
+const slides=[...document.querySelectorAll('.slide')];
+
+const prev=document.getElementById('prev');
+
+const next=document.getElementById('next');
+
+const count=document.getElementById('count');
+
+const musicBtn=document.getElementById('musicBtn');
+
+const finalText=document.getElementById('finalText');
+
+let i=0;
+
+let playing=true;
+
+const nums=['١','٢','٣'];
+
+const videoID='hedls7Tavbg';
+
+// فتح الظرف وتشغيل الموسيقى
+
+openBtn.addEventListener('click',()=>{
+
+ openBtn.disabled=true;
+
+ envelope.classList.add('open');
+
+ // تشغيل الأغنية بعد ضغط المستخدم
+
+ const player=document.createElement('iframe');
+
+ player.src=
+
+ 'https://www.youtube.com/embed/'+videoID+
+
+ '?autoplay=1&loop=1&playlist='+videoID+
+
+ '&controls=0&playsinline=1';
+
+ player.allow='autoplay; encrypted-media';
+
+ player.title='Background music';
+
+ document.getElementById('musicPlayer').appendChild(player);
+
+ setTimeout(()=>{
+
+  welcome.style.display='none';
+
+  gallery.classList.add('visible');
+
+ },1100);
+
+});
+
+// التحكم بالموسيقى
+
+musicBtn.addEventListener('click',()=>{
+
+ const player=document.querySelector('#musicPlayer iframe');
+
+ if(!player)return;
+
+ if(playing){
+
+  player.contentWindow.postMessage(
+
+   JSON.stringify({event:'command',func:'pauseVideo',args:[]}),
+
+   'https://www.youtube.com'
+
+  );
+
+  musicBtn.textContent='♫ تشغيل الموسيقى';
+
+  playing=false;
+
+ }else{
+
+  player.contentWindow.postMessage(
+
+   JSON.stringify({event:'command',func:'playVideo',args:[]}),
+
+   'https://www.youtube.com'
+
+  );
+
+  musicBtn.textContent='♫ إيقاف الموسيقى';
+
+  playing=true;
+
+ }
+
+});
+
+// الانتقال بين الرسائل
+
+function show(n){
+
+ i=n;
+
+ slides.forEach((s,j)=>{
+
+  s.classList.toggle('active',j===i);
+
+ });
+
+ // إعادة حركة الظهور
+
+ const current=slides[i];
+
+ current.style.animation='none';
+
+ current.offsetHeight;
+
+ current.style.animation='';
+
+ prev.disabled=i===0;
+
+ next.disabled=i===2;
+
+ next.textContent=i===2?
+
+ 'انتهت الرسائل ♡':
+
+ 'الرسالة التالية';
+
+ count.textContent=nums[i]+' / ٣';
+
+ if(i===2){
+
+  finalText.style.display='block';
+
+  document.getElementById('hint').textContent=
+
+  'بعض المشاعر لا تكفيها الرسائل ♡';
+
+ }else{
+
+  finalText.style.display='none';
+
+  document.getElementById('hint').textContent=
+
+  'اضغط على «الرسالة التالية» لقراءة الرسائل بالترتيب';
+
+ }
+
+}
+
+prev.addEventListener('click',()=>{
+
+ show(Math.max(0,i-1));
+
+});
+
+next.addEventListener('click',()=>{
+
+ show(Math.min(2,i+1));
+
+});
+
+// القلوب المتحركة
+
+function createHeart(){
+
+ const heart=document.createElement('div');
+
+ heart.className='heart';
+
+ heart.textContent=Math.random()>.5?'♡':'♥';
+
+ heart.style.left=Math.random()*100+'vw';
+
+ heart.style.fontSize=(12+Math.random()*18)+'px';
+
+ heart.style.animationDuration=(9+Math.random()*8)+'s';
+
+ document.body.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),18000);
+
+}
+
+setInterval(createHeart,1100);
+
+// اللمعات
+
+for(let j=0;j<12;j++){
+
+ const star=document.createElement('div');
+
+ star.className='sparkle';
+
+ star.textContent='✦';
+
+ star.style.left=Math.random()*100+'vw';
+
+ star.style.top=Math.random()*100+'vh';
+
+ star.style.animationDelay=Math.random()*3+'s';
+
+ star.style.fontSize=(8+Math.random()*10)+'px';
+
+ document.body.appendChild(star);
+
+}
+
+</script>
+
+</body>
+
+</html>
