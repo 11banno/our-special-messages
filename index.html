@@ -1,59 +1,482 @@
 
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>إلى محمد ♥</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  font-family: Tahoma, Arial, sans-serif;
+
+  background: linear-gradient(135deg, #ffe1e5, #fff0f1, #f4b8c0);
+
+  color: #641526;
+
+  text-align: center;
+
+  overflow-x: hidden;
+
+}
+
+#intro {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  transition: opacity .7s, transform .7s;
+
+}
+
+#intro.hide {
+
+  opacity: 0;
+
+  transform: scale(.8);
+
+  pointer-events: none;
+
+  position: absolute;
+
+}
+
+.intro-text {
+
+  font-size: 23px;
+
+  margin-bottom: 35px;
+
+  color: #a51f38;
+
+}
+
+.envelope {
+
+  position: relative;
+
+  width: 230px;
+
+  height: 150px;
+
+  background: #c93650;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  box-shadow: 0 12px 30px #9b263c55;
+
+  transition: transform .5s;
+
+}
+
+.envelope:hover {
+
+  transform: translateY(-8px);
+
+}
+
+.envelope:before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  border-left: 115px solid transparent;
+
+  border-right: 115px solid transparent;
+
+  border-top: 85px solid #b91f3a;
+
+  transform-origin: top;
+
+  transition: transform .6s;
+
+  z-index: 3;
+
+}
+
+.envelope.open:before {
+
+  transform: rotateX(180deg);
+
+}
+
+.envelope:after {
+
+  content: "♥";
+
+  position: absolute;
+
+  top: 55px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: white;
+
+  font-size: 35px;
+
+  z-index: 2;
+
+}
+
+#content {
+
+  display: none;
+
+  padding: 35px 18px;
+
+  max-width: 600px;
+
+  margin: auto;
+
+  opacity: 0;
+
+  transition: opacity .8s;
+
+}
+
+#content.visible {
+
+  display: block;
+
+  opacity: 1;
+
+}
+
+h1 {
+
+  color: #b51f3b;
+
+  font-size: 27px;
+
+}
+
+.page {
+
+  display: none;
+
+  background: #fff9f9;
+
+  border: 2px solid #ffd5da;
+
+  border-radius: 22px;
+
+  padding: 25px 18px;
+
+  margin: 25px auto;
+
+  box-shadow: 0 8px 25px #9b263c20;
+
+  animation: appear .5s ease;
+
+}
+
+.page.active {
+
+  display: block;
+
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+.page img {
+
+  width: 100%;
+
+  max-height: 370px;
+
+  object-fit: cover;
+
+  border-radius: 15px;
+
+  border: 3px solid #ffd5da;
+
+  margin-bottom: 18px;
+
+}
+
+.page h2 {
+
+  color: #b51f3b;
+
+  font-size: 23px;
+
+}
+
+.page p {
+
+  font-size: 18px;
+
+  line-height: 2;
+
+  color: #641526;
+
+}
+
+.controls {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin: 20px 0;
+
+}
+
+button {
+
+  background: #c62842;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 12px 25px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+}
+
+button:disabled {
+
+  opacity: .4;
+
+  cursor: default;
+
+}
+
+#counter {
+
+  margin: 15px;
+
+  color: #a51f38;
+
+}
+
+.music {
+
+  display: inline-block;
+
+  margin-top: 20px;
+
+  padding: 14px 22px;
+
+  background: #a51f38;
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 30px;
+
+  font-size: 16px;
+
+}
+
+footer {
+
+  margin: 25px;
+
+  color: #a51f38;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="intro">
+
+  <div class="intro-text">عندج رسالة حب ♥</div>
+
+  <div class="envelope" onclick="openLetter()"></div>
+
+  <p style="color:#a51f38;margin-top:30px">
+
+    اضغط على الظرف حتى تفتح رسالتك ♥
+
+  </p>
+
 </div>
 
-<a class="music"
+<div id="content">
 
- href="https://youtu.be/hedls7Tavbg?is=jvd1lcycU1UUg35r"
+  <h1>إلى محمد، حبيبي ♥</h1>
 
- target="_blank" rel="noopener">
+  <div class="page active">
 
- ♫ استمع لأغنيتنا – وائل كفوري
+    <img src="message-1.jpg" alt="صورة حب">
 
-</a>
+    <h2>حكايتنا ♥</h2>
 
-<footer>Made with love ♥</footer>
+    <p>
+
+      عندي إلك حكاية حب صغيرة،
+
+      وكل صفحة بيها جزء من قلبي...
+
+    </p>
+
+  </div>
+
+  <div class="page">
+
+    <img src="message-3.jpg" alt="صورة حب">
+
+    <h2>إلك وحدك يا محمد ♥</h2>
+
+    <p>
+
+      أحبك أكثر مما تكدر الكلمات توصف...
+
+      وأتمنى تبقى أجمل تفاصيل أيامي.
+
+      <br><br>
+
+      — بنين ♥
+
+    </p>
+
+  </div>
+
+  <div class="controls">
+
+    <button id="prev" onclick="changePage(-1)" disabled>
+
+      السابق
+
+    </button>
+
+    <button id="next" onclick="changePage(1)">
+
+      التالي
+
+    </button>
+
+  </div>
+
+  <div id="counter">1 / 2</div>
+
+  <a class="music"
+
+     href="https://youtu.be/hedls7Tavbg?is=jvd1lcycU1UUg35r"
+
+     target="_blank" rel="noopener">
+
+    ♫ استمع لأغنيتنا – وائل كفوري
+
+  </a>
+
+  <footer>Made with love ♥</footer>
 
 </div>
 
 <script>
 
-function openLetter(){
+function openLetter() {
 
- const envelope=document.querySelector(".envelope");
+  const envelope = document.querySelector(".envelope");
 
- envelope.classList.add("open");
+  envelope.classList.add("open");
 
- setTimeout(()=>{
+  setTimeout(() => {
 
-  document.getElementById("intro").classList.add("hide");
+    document.getElementById("intro").classList.add("hide");
 
-  document.getElementById("content").classList.add("visible");
+    document.getElementById("content").classList.add("visible");
 
- },750);
+  }, 750);
 
 }
 
-let current=0;
+let current = 0;
 
-const pages=document.querySelectorAll(".page");
+const pages = document.querySelectorAll(".page");
 
-function changePage(direction){
+function changePage(direction) {
 
- current=Math.max(0,Math.min(pages.length-1,current+direction));
+  current = Math.max(
 
- pages.forEach((page,index)=>{
+    0,
 
-  page.classList.toggle("active",index===current);
+    Math.min(pages.length - 1, current + direction)
 
- });
+  );
 
- document.getElementById("counter").textContent=
+  pages.forEach((page, index) => {
 
- (current+1)+" / "+pages.length;
+    page.classList.toggle("active", index === current);
 
- document.getElementById("prev").disabled=current===0;
+  });
 
- document.getElementById("next").disabled=current===pages.length-1;
+  document.getElementById("counter").textContent =
+
+    (current + 1) + " / " + pages.length;
+
+  document.getElementById("prev").disabled = current === 0;
+
+  document.getElementById("next").disabled =
+
+    current === pages.length - 1;
 
 }
 
