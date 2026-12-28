@@ -1,18 +1,16 @@
 
 
-<!doctype html>
+<!DOCTYPE html>
 
 <html lang="ar" dir="rtl">
 
 <head>
 
-<meta charset="utf-8">
+<meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#110d12">
-
-<title>محمد & بنين ♡</title>
+<title>Our Little Love Story ♥</title>
 
 <style>
 
@@ -20,413 +18,195 @@
 
 body{
 
- margin:0;background:#110d12;color:#fff4f3;
+ margin:0;min-height:100vh;
 
- font-family:Georgia,'Times New Roman',serif;
+ font-family:Tahoma,Arial,sans-serif;
 
- min-height:100vh;display:flex;align-items:center;
+ text-align:center;color:#87465f;
 
- justify-content:center;padding:20px;overflow-x:hidden;
-
-}
-
-.wrap{width:min(100%,480px);text-align:center;position:relative;z-index:2}
-
-.intro{font-size:21px;color:#f5c2cf;margin:0 0 20px}
-
-/* الخلفية */
-
-.heart{
-
- position:fixed;bottom:-40px;color:#f39bb4;
-
- pointer-events:none;animation:floatUp linear forwards;
-
- z-index:1;
+ background:linear-gradient(135deg,#ffe4ec,#fff1f5,#fbd2e0);
 
 }
 
-@keyframes floatUp{
+#intro{
 
- to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+ position:fixed;inset:0;z-index:10;
+
+ display:flex;flex-direction:column;
+
+ align-items:center;justify-content:center;
+
+ background:linear-gradient(135deg,#ffe0eb,#fff3f7);
+
+ transition:opacity .8s,visibility .8s;
 
 }
 
-/* الظرف */
-
-.welcome{animation:appear 1.5s ease}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 
 .envelope{
 
- position:relative;width:180px;height:120px;
+ position:relative;width:200px;height:135px;
 
- margin:60px auto 35px;background:#d99aa8;
+ background:#ed91b0;border-radius:8px;
 
- border-radius:5px;box-shadow:0 10px 40px #000;
+ cursor:pointer;
 
- animation:envelopeFloat 3s ease-in-out infinite;
+ box-shadow:0 12px 30px #bd718c55;
 
-}
-
-@keyframes envelopeFloat{
-
- 50%{transform:translateY(-9px) rotate(2deg)}
+ animation:float 2s infinite ease-in-out;
 
 }
 
 .envelope:before{
 
- content:"";position:absolute;top:0;left:0;
+ content:"";position:absolute;inset:0;
 
- border-left:90px solid transparent;
+ background:#f7b2c9;
 
- border-right:90px solid transparent;
+ clip-path:polygon(0 0,50% 58%,100% 0);
 
- border-top:75px solid #f1bdca;
+ transform-origin:top;
 
- transform-origin:top;transition:transform 1s;z-index:3;
+ transition:transform .7s;
 
-}
-
-.envelope:after{
-
- content:"♡";position:absolute;top:35px;left:70px;
-
- font-size:40px;color:#963e61;z-index:4;
+ z-index:2;
 
 }
 
 .envelope.open:before{transform:rotateX(180deg)}
 
-.letter{
+.envelope:after{
 
- position:absolute;background:#fff2eb;
+ content:"♥";position:absolute;
 
- width:140px;height:90px;left:20px;top:10px;
+ left:50%;top:48%;
 
- transition:transform 1s;
+ transform:translate(-50%,-50%);
 
-}
-
-.envelope.open .letter{transform:translateY(-75px)}
-
-.open-btn{
-
- border:1px solid #e8a9b8;background:#f3c1cd;
-
- color:#311c25;padding:14px 30px;border-radius:30px;
-
- font-size:16px;cursor:pointer;
+ color:white;font-size:35px;z-index:3;
 
 }
 
-.small-text{color:#c4aeb5;font-size:13px;margin-top:18px}
+.flap{
 
-/* الموسيقى */
+ position:absolute;bottom:0;left:0;
 
-.music{
+ width:0;height:0;
 
- background:transparent;color:#f7d2dc;
+ border-left:100px solid transparent;
 
- border:1px solid #d99aa8;border-radius:30px;
+ border-right:100px solid transparent;
 
- padding:11px 22px;margin:12px 0;cursor:pointer;
+ border-bottom:75px solid #e987a9;
 
- font-size:14px;
-
-}
-
-/* الصفحات */
-
-.gallery{display:none;opacity:0}
-
-.gallery.visible{display:block;animation:appear 1.2s forwards}
-
-.frame{
-
- background:#211820;border:1px solid #986477;
-
- box-shadow:0 12px 40px #0009;border-radius:12px;
-
- overflow:hidden;
+ z-index:1;
 
 }
 
-.slide{display:none;opacity:0}
+@keyframes float{50%{transform:translateY(-12px)}}
 
-.slide.active{display:block;animation:fade 1s ease forwards}
+#intro p{font-size:19px;margin-top:35px}
 
-.slide img{
+#intro small{color:#b66b86}
 
- width:100%;height:auto;max-height:68vh;
+header{padding:25px 10px 8px}
 
- object-fit:contain;display:block;background:#171117;
+h1{font-size:25px;color:#c45c83}
+
+.subtitle{font-size:14px;color:#a86a80}
+
+#content{opacity:0;transition:opacity .8s}
+
+#content.visible{opacity:1}
+
+.book{
+
+ width:90%;max-width:480px;
+
+ min-height:440px;margin:20px auto;
+
+ padding:20px 15px;
+
+ background:#fffafc;
+
+ border:1px solid #f4c8d7;
+
+ border-radius:22px;
+
+ box-shadow:0 12px 35px #a95a7730;
 
 }
 
-@keyframes fade{
+.page{display:none;animation:show .5s ease}
 
- from{opacity:0;transform:translateY(15px)}
+.page.active{display:block}
 
- to{opacity:1;transform:translateY(0)}
+@keyframes show{
+
+ from{opacity:0;transform:translateX(15px)}
+
+ to{opacity:1;transform:translateX(0)}
+
+}
+
+.page img{
+
+ width:100%;height:330px;
+
+ object-fit:cover;border-radius:15px;
+
+ border:4px solid #ffe0eb;
 
 }
 
-@keyframes appear{
+.page h2{font-size:21px;margin:17px 0 8px}
 
- from{opacity:0;transform:translateY(15px)}
-
- to{opacity:1;transform:translateY(0)}
-
-}
+.page p{line-height:1.9;font-size:15px}
 
 .controls{
 
- display:flex;align-items:center;justify-content:space-between;
+ display:flex;justify-content:center;
 
- gap:8px;margin:17px 0;
-
-}
-
-.btn{
-
- border:1px solid #d99aa8;background:#f1dce0;
-
- color:#35232b;border-radius:30px;
-
- padding:11px 16px;font-size:14px;cursor:pointer;
+ align-items:center;gap:15px;margin:20px auto;
 
 }
 
-.btn:disabled{opacity:.3}
+button{
 
-.count{color:#f5c2cf;font-size:15px}
+ border:0;border-radius:30px;
 
-.hint{font-size:13px;color:#c5aeb7;margin-top:10px}
+ padding:11px 22px;
 
-.final-text{
+ background:#e88eae;color:white;
 
- display:none;color:#f4bdcc;margin:25px 0;
-
- font-size:20px;line-height:2;
+ font-size:15px;cursor:pointer;
 
 }
 
-/* مشاهد الكارتون */
+button:disabled{opacity:.35}
 
-.cartoon{
+#counter{font-size:14px}
 
- height:330px;position:relative;overflow:hidden;
+.music{
 
- background:radial-gradient(ellipse,#56313f,#20151e 75%);
+ display:inline-block;margin:8px auto 20px;
 
-}
+ padding:12px 25px;border-radius:30px;
 
-.cartoon:before{
+ background:#bd6d8b;color:white;
 
- content:"♡  ✦  ♡  ✧  ♡  ✦  ♡";
+ text-decoration:none;
 
- position:absolute;top:20px;width:100%;
-
- color:#f4a8c0;font-size:22px;letter-spacing:13px;
-
- animation:twinkle 2s infinite alternate;
+ box-shadow:0 4px 12px #d98ba755;
 
 }
 
-@keyframes twinkle{
+footer{padding:15px;font-size:13px}
 
- to{opacity:.4;transform:scale(1.05)}
+.heart{color:#e88eae;animation:pulse 1.5s infinite}
 
-}
-
-.scene-title{
-
- position:absolute;top:48px;width:100%;
-
- color:#ffc3d2;font-size:21px;z-index:5;
-
-}
-
-.person{
-
- position:absolute;bottom:22px;width:125px;height:230px;
-
- transition:transform 1s;
-
-}
-
-.boy{left:calc(50% - 115px);z-index:2}
-
-.girl{left:calc(50% - 10px);z-index:3}
-
-.body{
-
- position:absolute;bottom:0;left:10px;
-
- width:105px;height:125px;border-radius:42px 42px 12px 12px;
-
-}
-
-.boy .body{background:#29232b}
-
-.girl .body{background:#e8aebd}
-
-.head{
-
- position:absolute;top:28px;left:31px;
-
- width:70px;height:78px;border-radius:48% 48% 45% 45%;
-
- background:#f1c4aa;z-index:2;
-
-}
-
-.boy .head:before{
-
- content:"";position:absolute;top:-12px;left:-4px;
-
- width:77px;height:43px;background:#302127;
-
- border-radius:55% 48% 30% 20%;
-
- transform:rotate(-8deg);
-
- box-shadow:10px 8px 0 -7px #302127;
-
-}
-
-.girl .head:before{
-
- content:"";position:absolute;top:-10px;left:-8px;
-
- width:85px;height:105px;background:#50302e;
-
- border-radius:50% 50% 35% 35%;
-
- z-index:-1;
-
-}
-
-.girl .head:after{
-
- content:"";position:absolute;top:-3px;right:-11px;
-
- width:22px;height:105px;background:#50302e;
-
- border-radius:50%;
-
-}
-
-.eye{
-
- position:absolute;top:43px;left:17px;
-
- width:5px;height:8px;border-radius:50%;background:#513b3a;
-
- box-shadow:30px 0 #513b3a;
-
-}
-
-.smile{
-
- position:absolute;top:58px;left:29px;
-
- width:12px;height:6px;border-bottom:2px solid #a65d66;
-
- border-radius:50%;
-
-}
-
-.blush{
-
- position:absolute;top:53px;left:9px;
-
- width:13px;height:7px;background:#e88e9c;
-
- border-radius:50%;opacity:.6;
-
- box-shadow:37px 0 #e88e9c;
-
-}
-
-.arm{
-
- position:absolute;top:105px;left:60px;
-
- width:25px;height:105px;border-radius:30px;
-
- transform:rotate(25deg);transform-origin:top;
-
-}
-
-.boy .arm{background:#29232b}
-
-.girl .arm{background:#e8aebd}
-
-/* العناق */
-
-.hug .boy{animation:boyHug 2.5s ease-in-out infinite alternate}
-
-.hug .girl{animation:girlHug 2.5s ease-in-out infinite alternate}
-
-@keyframes boyHug{
-
- to{transform:translateX(19px) rotate(-5deg)}
-
-}
-
-@keyframes girlHug{
-
- to{transform:translateX(-17px) rotate(5deg)}
-
-}
-
-/* القبلة */
-
-.kiss .boy{animation:boyKiss 2s ease-in-out infinite alternate}
-
-.kiss .girl{animation:girlKiss 2s ease-in-out infinite alternate}
-
-@keyframes boyKiss{
-
- to{transform:translateX(22px) rotate(7deg)}
-
-}
-
-@keyframes girlKiss{
-
- to{transform:translateX(-22px) rotate(-7deg)}
-
-}
-
-.kiss .head{transition:transform 1s}
-
-.kiss .boy .head{transform:rotate(15deg) translate(5px,8px)}
-
-.kiss .girl .head{transform:rotate(-15deg) translate(-5px,8px)}
-
-.rose{
-
- position:absolute;bottom:25px;right:15px;
-
- font-size:25px;animation:rose 3s infinite alternate;
-
-}
-
-@keyframes rose{
-
- to{transform:rotate(15deg) scale(1.15)}
-
-}
-
-.scene-names{
-
- position:absolute;bottom:8px;width:100%;
-
- color:#f7c4d1;font-size:14px;z-index:5;
-
-}
+@keyframes pulse{50%{transform:scale(1.25)}}
 
 </style>
 
@@ -434,399 +214,119 @@ body{
 
 <body>
 
-<main class="wrap">
+<div id="intro">
 
-<!-- البداية -->
+ <div class="envelope" onclick="openLetter()">
 
-<section class="welcome" id="welcome">
+  <div class="flap"></div>
 
-<p class="intro">لديّ شيء صغير لك ♡</p>
+ </div>
 
-<div class="envelope" id="envelope">
+ <p>رسالة صغيرة إلك يا محمد ♥</p>
 
-<div class="letter"></div>
-
-</div>
-
-<p style="color:#f5c2cf">هناك أربع صفحات تنتظرك...</p>
-
-<button class="open-btn" id="open">افتح رسالتك ♡</button>
-
-<br>
-
-<button class="music" id="startMusic">♫ شغّل أغنيتنا ♡</button>
-
-<p class="small-text">صُنعت لك بكل حب 🤍</p>
-
-</section>
-
-<!-- الصفحات الأربعة -->
-
-<section class="gallery" id="gallery">
-
-<p class="intro">محمد & بنين ♡</p>
-
-<div class="frame">
-
-<!-- الصفحة الأولى: الصورة الأصلية -->
-
-<div class="slide active">
-
-<img src="message-1.jpg" alt="رسالتنا الأولى">
+ <small>اضغط على الظرف حتى تفتح رسالتك</small>
 
 </div>
 
-<!-- الصفحة الثانية: العناق -->
+<div id="content">
 
-<div class="slide">
+<header>
 
-<div class="cartoon hug">
+ <h1>Our Little Love Story <span class="heart">♥</span></h1>
 
-<div class="scene-title">أحلى حضن بالدنيا ♡</div>
+ <div class="subtitle">A little surprise made with love</div>
 
-<div class="person boy">
+</header>
 
-<div class="body"></div>
+<div class="book">
 
-<div class="head">
+ <section class="page active">
 
-<div class="eye"></div>
+  <img src="message-1.jpg" alt="Our memory">
 
-<div class="smile"></div>
+  <h2>إلى محمد، حبيبي ♥</h2>
 
-<div class="blush"></div>
+  <p>عندي إلك حكاية حب صغيرة، وكل صفحة بيها جزء من قلبي...</p>
 
-</div>
+ </section>
 
-<div class="arm"></div>
+ <section class="page">
 
-</div>
+  <img src="message-3.jpg" alt="Our memory">
 
-<div class="person girl">
+  <h2>إلك وحدك يا محمد ♥</h2>
 
-<div class="body"></div>
+  <p>أحبك أكثر مما تكدر الكلمات توصف...<br>— بنين ♥</p>
 
-<div class="head">
-
-<div class="eye"></div>
-
-<div class="smile"></div>
-
-<div class="blush"></div>
-
-</div>
-
-<div class="arm"></div>
-
-</div>
-
-<div class="rose">🌹</div>
-
-<div class="scene-names">محمد ♡ بنين</div>
-
-</div>
-
-</div>
-
-<!-- الصفحة الثالثة: القبلة -->
-
-<div class="slide">
-
-<div class="cartoon kiss">
-
-<div class="scene-title">كل الحب إلك وحدك ♡</div>
-
-<div class="person boy">
-
-<div class="body"></div>
-
-<div class="head">
-
-<div class="eye"></div>
-
-<div class="smile"></div>
-
-<div class="blush"></div>
-
-</div>
-
-<div class="arm"></div>
-
-</div>
-
-<div class="person girl">
-
-<div class="body"></div>
-
-<div class="head">
-
-<div class="eye"></div>
-
-<div class="smile"></div>
-
-<div class="blush"></div>
-
-</div>
-
-<div class="arm"></div>
-
-</div>
-
-<div class="rose">💗</div>
-
-<div class="scene-names">محمد ♡ بنين</div>
-
-</div>
-
-</div>
-
-<!-- الصفحة الرابعة: الصورة الأصلية -->
-
-<div class="slide">
-
-<img src="message-3.jpg" alt="رسالتنا الأخيرة">
-
-</div>
+ </section>
 
 </div>
 
 <div class="controls">
 
-<button class="btn" id="prev" disabled>السابق</button>
+ <button id="prev" onclick="changePage(-1)" disabled>السابق</button>
 
-<span class="count" id="count">١ / ٤</span>
+ <span id="counter">1 / 2</span>
 
-<button class="btn" id="next">الرسالة التالية</button>
+ <button id="next" onclick="changePage(1)">التالي ♥</button>
 
 </div>
 
-<button class="music" id="musicBtn">♫ شغّل أغنيتنا ♡</button>
+<a class="music"
 
-<p class="hint" id="hint">كل صفحة تحمل شيئاً من الحب ♡</p>
+ href="https://youtu.be/hedls7Tavbg?is=jvd1lcycU1UUg35r"
 
-<p class="final-text" id="finalText">
+ target="_blank" rel="noopener">
 
-وهنا تنتهي رسائلي...<br>
+ ♫ استمع لأغنيتنا – وائل كفوري
 
-ولا ينتهي الودّ أبداً ♡<br>
+</a>
 
-<br>
-
-إلى بنين، بكل الحب.<br>
-
-— محمد 🤍
-
-</p>
-
-</section>
-
-</main>
-
-<div id="musicPlayer"
-
-style="position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none">
+<footer>Made with love ♥</footer>
 
 </div>
 
 <script>
 
-const welcome=document.getElementById('welcome');
+function openLetter(){
 
-const gallery=document.getElementById('gallery');
+ const envelope=document.querySelector(".envelope");
 
-const envelope=document.getElementById('envelope');
-
-const slides=[...document.querySelectorAll('.slide')];
-
-const prev=document.getElementById('prev');
-
-const next=document.getElementById('next');
-
-const count=document.getElementById('count');
-
-const musicBtn=document.getElementById('musicBtn');
-
-const startMusic=document.getElementById('startMusic');
-
-const finalText=document.getElementById('finalText');
-
-let i=0;
-
-let playing=false;
-
-let playerCreated=false;
-
-const nums=['١','٢','٣','٤'];
-
-const videoID='hedls7Tavbg';
-
-// الموسيقى
-
-function toggleMusic(){
-
- const player=document.getElementById('musicPlayer');
-
- if(!playerCreated){
-
-  const iframe=document.createElement('iframe');
-
-  iframe.id='youtubePlayer';
-
-  iframe.src=
-
-  'https://www.youtube.com/embed/'+videoID+
-
-  '?autoplay=1&enablejsapi=1&playsinline=1';
-
-  iframe.allow='autoplay; encrypted-media';
-
-  iframe.title='Our song';
-
-  player.appendChild(iframe);
-
-  playerCreated=true;
-
-  playing=true;
-
- }else{
-
-  const iframe=document.getElementById('youtubePlayer');
-
-  iframe.contentWindow.postMessage(
-
-   JSON.stringify({
-
-    event:'command',
-
-    func:playing?'pauseVideo':'playVideo',
-
-    args:[]
-
-   }),
-
-   'https://www.youtube.com'
-
-  );
-
-  playing=!playing;
-
- }
-
- updateMusic();
-
-}
-
-function updateMusic(){
-
- const label=playing?
-
- '♫ إيقاف الموسيقى':
-
- '♫ شغّل أغنيتنا ♡';
-
- startMusic.textContent=label;
-
- musicBtn.textContent=label;
-
-}
-
-startMusic.addEventListener('click',toggleMusic);
-
-musicBtn.addEventListener('click',toggleMusic);
-
-// فتح الظرف
-
-document.getElementById('open').addEventListener('click',()=>{
-
- envelope.classList.add('open');
+ envelope.classList.add("open");
 
  setTimeout(()=>{
 
-  welcome.style.display='none';
+  document.getElementById("intro").classList.add("hide");
 
-  gallery.classList.add('visible');
+  document.getElementById("content").classList.add("visible");
 
- },1100);
+ },750);
 
-});
+}
 
-// التنقل بين الصفحات
+let current=0;
 
-function show(n){
+const pages=document.querySelectorAll(".page");
 
- i=n;
+function changePage(direction){
 
- slides.forEach((s,j)=>{
+ current=Math.max(0,Math.min(pages.length-1,current+direction));
 
-  s.classList.toggle('active',j===i);
+ pages.forEach((page,index)=>{
+
+  page.classList.toggle("active",index===current);
 
  });
 
- const current=slides[i];
+ document.getElementById("counter").textContent=
 
- current.style.animation='none';
+ (current+1)+" / "+pages.length;
 
- current.offsetHeight;
+ document.getElementById("prev").disabled=current===0;
 
- current.style.animation='';
-
- prev.disabled=i===0;
-
- next.disabled=i===3;
-
- next.textContent=i===3?
-
- 'انتهت الرسائل ♡':
-
- 'الرسالة التالية';
-
- count.textContent=nums[i]+' / ٤';
-
- finalText.style.display=i===3?'block':'none';
-
- document.getElementById('hint').textContent=
-
- i===3?'بعض المشاعر لا تكفيها الكلمات ♡':
-
- 'كل صفحة تحمل شيئاً من الحب ♡';
+ document.getElementById("next").disabled=current===pages.length-1;
 
 }
-
-prev.addEventListener('click',()=>{
-
- show(Math.max(0,i-1));
-
-});
-
-next.addEventListener('click',()=>{
-
- show(Math.min(3,i+1));
-
-});
-
-// القلوب المتحركة
-
-function createHeart(){
-
- const heart=document.createElement('div');
-
- heart.className='heart';
-
- heart.textContent=Math.random()>.5?'♡':'♥';
-
- heart.style.left=Math.random()*100+'vw';
-
- heart.style.fontSize=(12+Math.random()*18)+'px';
-
- heart.style.animationDuration=(9+Math.random()*8)+'s';
-
- document.body.appendChild(heart);
-
- setTimeout(()=>heart.remove(),18000);
-
-}
-
-setInterval(createHeart,1100);
 
 </script>
 
