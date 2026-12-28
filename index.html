@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717"><title>رسالة لك ♡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f1eb;font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:18px}
+.wrap{width:min(100%,520px);text-align:center}.intro{font-size:20px;letter-spacing:.3px;margin:0 0 16px;color:#eee}.frame{position:relative;background:#222;border:1px solid #555;box-shadow:0 12px 40px #0009;border-radius:8px;overflow:hidden}.slide{display:none}.slide.active{display:block}.slide img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#161616}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.btn{border:1px solid #aaa;background:#eee;color:#171717;border-radius:30px;padding:12px 20px;font-size:15px;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.35}.count{font-size:14px;color:#ccc}.music{display:inline-block;margin:4px 0 16px;background:transparent;color:#f4eee7;border:1px solid #aaa}.hint{font-size:12px;color:#aaa;margin-top:8px}
+</style></head>
+<body><main class="wrap">
+<p class="intro">شيء صغير لك وحدك ♡</p>
+<div class="frame">
+<div class="slide active"><img src="message-1.jpg" alt="الرسالة الأولى"></div>
+<div class="slide"><img src="message-2.webp" alt="الرسالة الثانية"></div>
+<div class="slide"><img src="message-3.jpg" alt="الرسالة الثالثة"></div>
+</div>
+<div class="controls"><button class="btn" id="prev" disabled>السابق</button><span class="count" id="count">١ / ٣</span><button class="btn" id="next">الرسالة التالية</button></div>
+<a class="btn music" href="https://youtu.be/hedls7Tavbg" target="_blank" rel="noopener">شغّل أغنيتنا ♡</a>
+<p class="hint">اضغط على «الرسالة التالية» لقراءة الرسائل بالترتيب</p>
+</main><script>
+const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');let i=0;const nums=['١','٢','٣'];function show(n){i=n;slides.forEach((s,j)=>s.classList.toggle('active',j===i));prev.disabled=i===0;next.disabled=i===2;next.textContent=i===2?'انتهت الرسائل ♡':'الرسالة التالية';count.textContent=nums[i]+' / ٣'}prev.addEventListener('click',()=>show(Math.max(0,i-1)));next.addEventListener('click',()=>show(Math.min(2,i+1)));
+</script></body></html>
